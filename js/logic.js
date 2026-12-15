@@ -69,6 +69,7 @@ function selectAnswer(selectedButton, selectedOption) {
         }
         selectedButton.classList.add('selected');
         nextButton.disabled = false;
+        nextButton.classList.remove('hide');
 
         const currentBlock = document.getElementById(`progress-block-${currentQuestionIndex}`);
         currentBlock.classList.add('answered');
@@ -109,6 +110,7 @@ function selectAnswer(selectedButton, selectedOption) {
         }
 
         nextButton.disabled = false;
+        nextButton.classList.remove('hide');
     }
 
     if (autoMoveCheckbox && autoMoveCheckbox.checked) {

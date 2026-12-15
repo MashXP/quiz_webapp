@@ -30,7 +30,7 @@ const universalInput = document.getElementById('universal-input');
 const universalLoadBtn = document.getElementById('universal-load-btn');
 const filterIncorrectCheckbox = document.getElementById('filter-incorrect-checkbox');
 
-const VERSION = "1.3.0";
+const VERSION = "1.3.2";
 if (versionDisplay) {
     versionDisplay.textContent = `v${VERSION}`;
 }

@@ -1,5 +1,20 @@
 # Changelog
 
+## Version 1.3.2 - 2026-12-15
+
+### Added
+- **Redo Quiz** button on the results screen replays the last-loaded set directly.
+- **Arrow key navigation**: Up/Down map to previous/next question alongside Left/Right.
+- **F key** flags/unflags the current question.
+- **Cache busting**: versioned query strings on all js script tags so reloads pick up changes.
+
+### Changed
+- Option-row highlights (correct/incorrect and hover) are rounded 10px bands with 8px gaps between rows; the hairline separator fades on hover instead of flashing.
+- Selected answer index badge in reveal-at-end mode is dark blue instead of bright fill.
+- Answered rail block is neutral in reveal-at-end mode; green/red only once revealed.
+- Next button unhides on first answer (was hidden until re-render).
+- Results screen formatted: centered heading, score card with top glow, filter and action rows as classes; "Your answer:" / "Correct answer:" labels bold with green/rust values; home action is an icon button.
+
 ## Version 1.3.0 - 2026-12-15
 
 ### Added

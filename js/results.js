@@ -39,10 +39,10 @@ function showResults() {
         resultItem.classList.add('result-item', answer.isCorrect ? 'correct' : 'incorrect');
         let innerHTML = `<p><strong>Q ${index + 1}:</strong> ${answer.question}</p>`;
         if (answer.isCorrect) {
-            innerHTML += `<p>Your answer: ${answer.selectedAnswer} (Correct)</p>`;
+            innerHTML += `<p class="ans-row"><span class="ans-label">Your answer:</span> <span class="ans-val ok">${answer.selectedAnswer} (Correct)</span></p>`;
         } else {
-            innerHTML += `<p>Your answer: ${answer.selectedAnswer} (Incorrect)</p>`;
-            innerHTML += `<p>Correct answer: ${answer.correctAnswer}</p>`;
+            innerHTML += `<p class="ans-row"><span class="ans-label">Your answer:</span> <span class="ans-val bad">${answer.selectedAnswer} (Incorrect)</span></p>`;
+            innerHTML += `<p class="ans-row"><span class="ans-label">Correct answer:</span> <span class="ans-val ok">${answer.correctAnswer}</span></p>`;
         }
         resultItem.innerHTML = innerHTML;
         detailedResultsContainer.appendChild(resultItem);

@@ -17,6 +17,21 @@ restartButton.addEventListener('click', () => {
 
 downloadButton.addEventListener('click', downloadResults);
 
+let lastQuiz = null;
+
+document.getElementById('redo-btn').addEventListener('click', () => {
+    if (!lastQuiz) return;
+    if (lastQuiz.file) {
+        const reader = new FileReader();
+        reader.onload = (ev) => initializeQuiz(JSON.parse(ev.target.result), lastQuiz.name);
+        reader.readAsText(lastQuiz.file);
+    } else {
+        fetch(lastQuiz.url)
+            .then(response => response.json())
+            .then(quizData => initializeQuiz(quizData, lastQuiz.name));
+    }
+});
+
 if (toggleProgressBtn) {
     toggleProgressBtn.addEventListener('click', () => {
         verticalProgressBar.classList.toggle('progress-bar-hidden');
@@ -83,11 +98,35 @@ document.addEventListener('keydown', (e) => {
         return;
     }
 
+    if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (currentQuestionIndex > 0) {
+            currentQuestionIndex--;
+            showQuestion();
+        }
+        return;
+    }
+
+    if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (currentQuestionIndex < questions.length - 1) {
+            currentQuestionIndex++;
+            showQuestion();
+        }
+        return;
+    }
+
     if (e.key === 'Enter' || e.key === ' ') {
         if (!nextButton.disabled) {
             e.preventDefault();
             handleNext();
         }
+    }
+
+    if (e.key.toLowerCase() === 'f') {
+        e.preventDefault();
+        toggleFlag();
+        return;
     }
 
     const key = e.key.toLowerCase();
@@ -130,6 +169,7 @@ hotDirectoryListContainer.addEventListener('click', (e) => {
         e.preventDefault();
         const url = e.target.dataset.url;
         const quizName = e.target.textContent;
+        lastQuiz = { url, name: quizName };
         fetch(url)
             .then(response => response.json())
             .then(quizData => {
