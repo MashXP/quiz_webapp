@@ -28,6 +28,7 @@ function initializeQuiz(quizData, quizName = 'Pasted JSON') {
 
     document.getElementById('initial-setup-wrapper').classList.add('hide');
     appContainer.classList.remove('hide');
+    document.body.classList.add('quiz-active');
     resultsContainer.classList.add('hide');
     questionContainer.classList.remove('hide');
     detailedResultsContainer.innerHTML = '';
@@ -46,7 +47,6 @@ function initializeQuiz(quizData, quizName = 'Pasted JSON') {
     if (delayedFeedbackCheckbox.checked) {
         submitBtn.classList.remove('hide');
         flagBtn.classList.remove('hide');
-        nextButton.classList.add('hide');
     } else {
         submitBtn.classList.add('hide');
         flagBtn.classList.add('hide');
@@ -68,6 +68,7 @@ function selectAnswer(selectedButton, selectedOption) {
             });
         }
         selectedButton.classList.add('selected');
+        nextButton.disabled = false;
 
         const currentBlock = document.getElementById(`progress-block-${currentQuestionIndex}`);
         currentBlock.classList.add('answered');
@@ -107,7 +108,7 @@ function selectAnswer(selectedButton, selectedOption) {
             });
         }
 
-        nextButton.classList.remove('hide');
+        nextButton.disabled = false;
     }
 
     if (autoMoveCheckbox && autoMoveCheckbox.checked) {

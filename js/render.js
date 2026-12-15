@@ -1,5 +1,7 @@
 function showQuestion() {
     resetState();
+    const main = document.getElementById('main-content');
+    if (main) main.scrollTop = 0;
     
     if (autoMoveTimeout) {
         clearTimeout(autoMoveTimeout);

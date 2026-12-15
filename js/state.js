@@ -20,6 +20,7 @@ const fileUpload = document.getElementById('file-upload');
 const delayedFeedbackCheckbox = document.getElementById('delayed-feedback-checkbox');
 const autoMoveCheckbox = document.getElementById('auto-move-checkbox');
 const flagBtn = document.getElementById('flag-btn');
+const homeBtn = document.getElementById('home-btn');
 const submitBtn = document.getElementById('submit-btn');
 const versionDisplay = document.getElementById('version-display');
 const toggleProgressBtn = document.getElementById('toggle-progress-btn');
@@ -29,7 +30,7 @@ const universalInput = document.getElementById('universal-input');
 const universalLoadBtn = document.getElementById('universal-load-btn');
 const filterIncorrectCheckbox = document.getElementById('filter-incorrect-checkbox');
 
-const VERSION = "1.2.8";
+const VERSION = "1.3.0";
 if (versionDisplay) {
     versionDisplay.textContent = `v${VERSION}`;
 }

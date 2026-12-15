@@ -30,6 +30,12 @@ if (toggleProgressBtn) {
     });
 }
 
+homeBtn.addEventListener('click', () => {
+    appContainer.classList.add('hide');
+    document.getElementById('initial-setup-wrapper').classList.remove('hide');
+    document.body.classList.remove('quiz-active');
+});
+
 flagBtn.addEventListener('click', () => toggleFlag());
 submitBtn.addEventListener('click', () => showResults());
 
@@ -78,7 +84,7 @@ document.addEventListener('keydown', (e) => {
     }
 
     if (e.key === 'Enter' || e.key === ' ') {
-        if (!nextButton.classList.contains('hide')) {
+        if (!nextButton.disabled) {
             e.preventDefault();
             handleNext();
         }
@@ -153,7 +159,4 @@ autoMoveCheckbox.addEventListener('change', saveAppState);
 // Initialize
 populateRecommendedQuizzes();
 
-const savedState = loadAppState();
-if (savedState && savedState.lastUrl && savedState.lastUrl.startsWith('https://github.com')) {
-    fetchAndDisplayQuizzes(savedState.lastUrl);
-}
+

@@ -27,5 +27,5 @@ function updateQuestionCounter() {
 function resetState() {
     answerSelected = false;
     optionsContainer.innerHTML = ''; // This clears all children including options and correct answer displays
-    nextButton.classList.add('hide');
+    nextButton.disabled = true;
 }

@@ -1,5 +1,17 @@
 # Changelog
 
+## Version 1.3.0 - 2026-12-15
+
+### Added
+- **Redesigned UI**: dark slate ground with blue accent, system sans face, tabbed chooser (Recommended default, Upload or Paste), master-detail Recommended panel with independently scrolling columns, glass overlay sidebar, view dock (home + sidebar toggle), sticky column titles with fade, animated tab panels and quiz entry.
+- **GitHub token support**: `?gh_token=` or `localStorage.githubToken` raised API rate limit; directory listings cached 10 min in localStorage.
+- **Home button** in the view dock returns to the chooser from any quiz.
+
+### Changed
+- Local GeneTech bundled-directory loader removed (stashed).
+- Next button always visible, disabled until answered; delayed-feedback mode can advance per question.
+- Chooser and quiz shells lock to the viewport; only lists and the quiz column scroll.
+
 ## Version 1.2.7 - 2026-05-10
 
 ### Added
