@@ -28,6 +28,7 @@ function showResults() {
     flagBtn.classList.add('hide');
     questionCounter.classList.add('hide');
     resultsContainer.classList.remove('hide');
+    document.getElementById('keybind-hints').classList.add('hide');
     verticalProgressBar.classList.add('results-active');
     scoreElement.innerText = score;
     totalQuestionsElement.innerText = questions.length;

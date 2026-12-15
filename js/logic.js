@@ -136,11 +136,12 @@ function handleNext() {
 }
 
 function toggleFlag() {
+    if (!delayedFeedbackCheckbox.checked) return;
     const question = questions[currentQuestionIndex];
     question.flagged = !question.flagged;
 
     const currentBlock = document.getElementById(`progress-block-${currentQuestionIndex}`);
     currentBlock.classList.toggle('flagged');
 
-    flagBtn.textContent = question.flagged ? '🏳️' : '🚩';
+    flagBtn.innerHTML = question.flagged ? FLAGGED_ICON : FLAG_ICON;
 }

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quiz App</title>
-    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="style.css?v=17">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" integrity="sha384-wcIxkf4k558AjM3Yz3BBFQUbk/zgIYC2R0QpeeYb+TwlBVMrlgLqwRjRtGZiK7ww" crossorigin="anonymous">
 </head>
 <body>
@@ -26,10 +26,11 @@
                     <div id="options-container"></div>
                 </div>
                 <div style="text-align: center;">
-                     <button id="flag-btn" class="quiz-btn">🚩</button>
+                     <button id="flag-btn" class="quiz-btn" aria-label="Flag question" title="Flag question"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></button>
                     <button id="next-btn" class="quiz-btn hide">Next</button>
                     <button id="submit-btn" class="quiz-btn hide">Submit All</button>
                 </div>
+                <div id="keybind-hints">↑↓ navigate · 1-9 answer · F flag · ⏎ next</div>
                 <div id="results-container" class="hide">
                     <h2>Quiz Complete!</h2>
                     <div class="score-container">
@@ -45,10 +46,13 @@
                         </label>
                     </div>
                     <div id="detailed-results"></div>
-                    <div class="results-actions">
-                        <button id="redo-btn" class="quiz-btn">Redo Quiz</button>
-                        <button id="restart-btn" class="quiz-btn" aria-label="Home" title="Home"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7 L8 2 L14 7 V14 H10 V10 H6 V14 H2 Z"/></svg></button>
-                        <button id="download-btn" class="quiz-btn">Download Results</button>
+                    <div id="results-dock">
+                        <div class="dock-row">
+                        <button id="redo-btn" class="quiz-btn" aria-label="Redo Quiz" title="Redo Quiz"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button>
+                            <button id="restart-btn" class="quiz-btn" aria-label="Home" title="Home"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7 L8 2 L14 7 V14 H10 V10 H6 V14 H2 Z"/></svg></button>
+                            <button id="download-btn" class="quiz-btn">Download Results</button>
+                        </div>
+                        <div id="dock-hints">R redo · Esc home</div>
                     </div>
                 </div>
             </div>
@@ -116,15 +120,15 @@
             <span id="version-display"></span>
         </a>
     </div>
-    <script src="js/state.js?v=10"></script>
+    <script src="js/state.js?v=13"></script>
     <script src="js/utils.js?v=9"></script>
     <script src="js/ui.js?v=9"></script>
-    <script src="js/render.js?v=9"></script>
-    <script src="js/logic.js?v=10"></script>
-    <script src="js/results.js?v=9"></script>
+    <script src="js/render.js?v=14"></script>
+    <script src="js/logic.js?v=12"></script>
+    <script src="js/results.js?v=14"></script>
     <script src="js/loader.js?v=9"></script>
     <script src="js/tabs.js?v=9"></script>
-    <script src="js/events.js?v=10"></script>
+    <script src="js/events.js?v=12"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" integrity="sha384-hIoBPJpTUs74ddyc4bFZSM1TVlQDA60VBbJS0oA934VSz82sBx1X7kSx2ATBDIyd" crossorigin="anonymous"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
 </body>

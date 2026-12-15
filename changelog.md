@@ -1,5 +1,15 @@
 # Changelog
 
+## Version 1.3.3 - 2026-12-15
+
+### Added
+- **Results dock**: fixed bottom-center action dock (redo, home, download) with hint row and full-width top/bottom gradient fades.
+- **Test suites**: tests/e2e.sh (20 checks) and tests/features.sh (14 checks per commit era).
+
+### Changed
+- Fades sit under the rail, view dock, and version link (z-order fixes); softer alpha.
+- Results Home icon clears quiz-active so the dock no longer leaks onto the chooser.
+
 ## Version 1.3.2 - 2026-12-15
 
 ### Added

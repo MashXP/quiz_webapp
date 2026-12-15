@@ -45,7 +45,7 @@ body {
     top: 0;
     bottom: 0;
     width: 64px;
-    z-index: 4;
+    z-index: 10;
     background: rgba(10, 30, 51, .5);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -130,7 +130,7 @@ body {
     position: fixed;
     top: 12px;
     left: 76px;
-    z-index: 6;
+    z-index: 11;
     gap: 10px;
 }
 
@@ -244,6 +244,8 @@ body.quiz-active #view-dock { display: flex; }
 
 #flag-btn { background: var(--card); color: var(--blue); border: 1px solid var(--line); }
 
+#keybind-hints { margin-top: 12px; text-align: center; color: var(--muted); opacity: .45; font-size: 11px; letter-spacing: .4px; }
+
 /* ---------- results ---------- */
 
 #results-container h2 { font-size: 22px; font-weight: 600; text-align: center; margin-bottom: 18px; }
@@ -268,9 +270,46 @@ body.quiz-active #view-dock { display: flex; }
     cursor: pointer;
 }
 
-.results-actions { display: flex; justify-content: center; gap: 10px; margin-top: 6px; }
+#results-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px 14px;
+}
 
-.results-actions .quiz-btn { margin: 0; }
+.dock-row { display: flex; align-items: center; gap: 10px; }
+
+#results-dock::before {
+    content: '';
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 90px;
+    z-index: -1;
+    background: linear-gradient(to top, rgba(15, 20, 27, .85), transparent);
+}
+
+#results-dock::after {
+    content: '';
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 90px;
+    z-index: -1;
+    background: linear-gradient(to bottom, rgba(15, 20, 27, .85), transparent);
+}
+
+#dock-hints { color: var(--muted); opacity: .45; font-size: 11px; letter-spacing: .4px; }
+
+#results-dock .quiz-btn { margin: 0; }
 
 .score-display { font-size: 46px; font-weight: 700; color: var(--blue); }
 .score-divider { color: var(--muted); margin: 0 8px; }
@@ -551,7 +590,7 @@ body.quiz-active #view-dock { display: flex; }
 
 /* ---------- footer ---------- */
 
-#footer-info { position: fixed; right: 18px; bottom: 14px; font-size: 12px; }
+#footer-info { position: fixed; right: 18px; bottom: 14px; font-size: 12px; z-index: 11; }
 
 #footer-info a { color: var(--muted); text-decoration: none; display: flex; gap: 6px; align-items: center; }
 

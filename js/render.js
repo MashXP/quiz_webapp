@@ -26,7 +26,10 @@ function showQuestion() {
     const question = questions[currentQuestionIndex];
     questionText.innerHTML = question.question; // Use innerHTML for LaTeX rendering
 
-    flagBtn.textContent = question.flagged ? '🏳️' : '🚩';
+    flagBtn.innerHTML = question.flagged ? FLAGGED_ICON : FLAG_ICON;
+    const hintsEl = document.getElementById('keybind-hints');
+    hintsEl.classList.remove('hide');
+    hintsEl.textContent = delayedFeedbackCheckbox.checked ? HINTS_QUIZ : HINTS_QUIZ_IMM;
 
     let options = question.shuffledOptions;
 
@@ -38,7 +41,7 @@ function showQuestion() {
 
     options.forEach((option, index) => {
         const button = document.createElement('button');
-        button.innerHTML = `<span style="font-weight: bold; margin-right: 10px;">${String.fromCharCode(65 + index)}</span> ${option}`;
+        button.innerHTML = `<span style="font-weight: bold; margin-right: 10px;">${index + 1}</span> ${option}`;
         button.classList.add('option-btn');
         
         if (userAnswer) {

@@ -6,6 +6,7 @@ fileUpload.addEventListener('change', (event) => {
 nextButton.addEventListener('click', handleNext);
 
 restartButton.addEventListener('click', () => {
+    document.body.classList.remove('quiz-active');
     appContainer.classList.add('hide');
     document.getElementById('initial-setup-wrapper').classList.remove('hide');
     questionCounter.classList.remove('hide');
@@ -121,6 +122,20 @@ document.addEventListener('keydown', (e) => {
             e.preventDefault();
             handleNext();
         }
+    }
+
+    if (e.key === 'Escape') {
+        e.preventDefault();
+        homeBtn.click();
+        return;
+    }
+
+    if (e.key.toLowerCase() === 'r') {
+        if (!resultsContainer.classList.contains('hide')) {
+            e.preventDefault();
+            document.getElementById('redo-btn').click();
+        }
+        return;
     }
 
     if (e.key.toLowerCase() === 'f') {
