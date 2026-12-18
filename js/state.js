@@ -88,6 +88,10 @@ const recommendedQuizzes = [
     {
         name: 'BK - History of Vietnamese Communist Party (2026)',
         url: 'https://github.com/MashXP/BK/tree/master/BK_LSD/quiz'
+    },
+    {
+        name: 'BK - Gene Technology (2026)',
+        url: 'https://github.com/MashXP/BK/tree/master/BK_GeneTech/quiz'
     }
 ];
 
