@@ -92,6 +92,10 @@ const recommendedQuizzes = [
     {
         name: 'BK - Gene Technology (2026)',
         url: 'https://github.com/MashXP/BK/tree/master/BK_GeneTech/quiz'
+    },
+    {
+        name: 'BK - Ho Chi Minh Ideology (2026)',
+        url: 'https://github.com/MashXP/BK/tree/master/BK_HCMIdeal/quiz'
     }
 ];
 
